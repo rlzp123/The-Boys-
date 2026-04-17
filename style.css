@@ -1,0 +1,276 @@
+   @import url('https://fonts.googleapis.com/css2?family=BBH+Bogle&display=swap');
+     
+        :root {
+            --vought-blue: #002d5a;
+            --vought-red: #d32f2f;
+            --vought-gold: #ffc107;
+            --dark-bg: #0a0a0a;
+            font-family: "BBH Bogle", sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--dark-bg);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* --- INTRO VIDEO --- */
+        #video-intro {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: black;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* --- LOGIN & REGISTER --- */
+        #auth-container {
+            display: none;
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)),
+                url('https://images.alphacoders.com/131/1310151.jpeg');
+            background-size: cover;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .auth-card {
+            background: rgba(10, 10, 10, 0.95);
+            padding: 40px;
+            border-top: 5px solid var(--vought-red);
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 0 20px rgba(211, 47, 47, 0.3);
+            text-align: center;
+        }
+
+        h1 {
+            color: var(--vought-red);
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            background: #222;
+            border: 1px solid #444;
+            color: white;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--vought-red);
+            border: none;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            background: #b71c1c;
+            transform: scale(1.02);
+        }
+
+        .toggle-link {
+            color: var(--vought-gold);
+            cursor: pointer;
+            display: block;
+            margin-top: 15px;
+            font-size: 0.9rem;
+        }
+
+        /* --- DASHBOARD (SITE CONTEÚDO) --- */
+        #main-site {
+            display: none;
+            padding: 20px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background: rgba(0, 0, 0, 0.9);
+            border-bottom: 2px solid var(--vought-gold);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 40px 5%;
+        }
+
+        .leak-card {
+            background: #1a1a1a;
+            border: 1px solid #333;
+            transition: 0.3s;
+            overflow: hidden;
+        }
+
+        .leak-card:hover {
+            border-color: var(--vought-red);
+        }
+
+        .leak-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .leak-content {
+            padding: 15px;
+        }
+
+        .leak-content h3 {
+            color: var(--vought-gold);
+            margin-bottom: 10px;
+        }
+
+        .tag {
+            background: var(--vought-red);
+            font-size: 0.7rem;
+            padding: 2px 8px;
+            border-radius: 3px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Estilo para destacar os cards de memes */
+.meme-card {
+    border: 2px solid #000000 !important; 
+    transition: transform 0.3s ease;
+}
+
+.meme-card:hover {
+    transform: rotate(-2deg) scale(1.05); 
+}
+
+.meme-card .tag {
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+
+/* Aumenta o "quadrado" (container) onde a foto do meme fica */
+.meme-card {
+    min-height: 700px !important; /* Aumenta o tamanho total do card */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* Área específica da imagem - o "quadrado" da foto */
+.meme-card img {
+    width: 100%;
+    height: 550px !important;    /* Força o quadrado da foto a ser bem alto */
+    object-fit: contain !important; /* Garante que a foto apareça toda */
+    background-color: #0b0b0b;   /* Fundo levemente diferente para destacar o quadrado */
+    border-bottom: 2px solid #000000; /* Linha neon para marcar o fim da foto */
+}
+
+/* Espaçamento do texto abaixo da foto */
+.meme-card .leak-content {
+    padding: 30px !important;
+    flex-grow: 1;
+}
+
+
+/* Local onde você muda a cor do botão de baixar */
+.btn-download {
+    display: block;               /* Faz virar um bloco/botão */
+    width: 100%;                  /* Ocupa a largura total do card */
+    padding: 15px;                /* Altura interna do botão */
+    margin-top: 20px;             /* Espaço entre o texto e o botão */
+    color: #000000 !important;;             
+    
+    background-color: #ff0000;    /* << MUDAR COR DE FUNDO AQUI (Ex: Vermelho) */
+    color: #ffffff;               /* << MUDAR COR DA FONTE AQUI (Branco) */
+    
+    text-align: center;           /* Centraliza o texto */
+    text-decoration: none;        /* Remove o sublinhado azul */
+    font-weight: bold;            /* Deixa a letra grossa */
+    font-family: sans-serif;      /* Fonte padrão limpa */
+    text-transform: uppercase;    /* Tudo em maiúsculo */
+    border-radius: 5px;           /* Arredonda os cantos */
+    border: none;                 /* Remove bordas estranhas */
+    transition: 0.3s;             /* Efeito suave ao passar o mouse */
+}
+
+/* Cor quando você passa o mouse por cima */
+.btn-download:hover {
+    background-color: #ffffff;    /* Um tom mais escuro quando foca */
+    color: white;
+    transform: scale(1.02);      /* Dá um leve aumento */
+}
+
+
+.meme-card:hover {
+    transform: translateY(-10px); /* O card sobe 10 pixels */
+    box-shadow: 0 0 20px #ff0000, 0 0 40px #ff0000; /* Cria um brilho vermelho intenso */
+    transition: all 0.4s ease; /* Deixa o movimento suave */
+    cursor: pointer;
+}
+
+
+
+
+
+/* Estilo para desbugar o título dos memes */
+.memes-section-title {
+    width: 100%;             /* Ocupa a tela toda */
+    text-align: center;      /* Centraliza o texto */
+    padding: 50px 0 20px;    /* Dá espaço em cima e embaixo */
+    clear: both;             /* Garante que nada fique flutuando do lado */
+}
+
+.memes-section-title h2 {
+    font-family: 'Permanent Marker', cursive;
+    color: #ff0000;          /* Vermelho */
+    font-size: 3.5rem;
+    margin: 0;
+    text-shadow: 2px 2px 0px #000;
+}
+
+.memes-section-title p {
+    color: #888;
+    font-size: 1.1rem;
+    margin-top: 5px;
+}
+
+/* Garante que o grid de memes não quebre */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+    padding: 20px;
+    align-items: start;      /* Alinha os cards pelo topo */
+}
