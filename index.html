@@ -6,14 +6,421 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>THE BOYS | Underground Leaks</title>
     <link rel="stylesheet" href="style.css">
-    <link rel="icon" type="image/x-icon" href="img/The_Boys_TV_series_logo.png"
+    <link rel="icon" type="image/x-icon" href="img/The_Boys_TV_series_logo.png">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=BBH+Bogle&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap');
+        /* Nova fonte adicionada */
+
+        :root {
+            --vought-blue: #002d5a;
+            --vought-red: #d32f2f;
+            --vought-gold: #ffc107;
+            --dark-bg: #0a0a0a;
+            font-family: "BBH Bogle", sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--dark-bg);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* --- INTRO VIDEO --- */
+        #video-intro {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: black;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* --- LOGIN & REGISTER --- */
+        #auth-container {
+            display: none;
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)),
+                url('https://images.alphacoders.com/131/1310151.jpeg');
+            background-size: cover;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .auth-card {
+            background: rgba(10, 10, 10, 0.95);
+            padding: 40px;
+            border-top: 5px solid var(--vought-red);
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 0 20px rgba(211, 47, 47, 0.3);
+            text-align: center;
+        }
+
+        h1 {
+            color: var(--vought-red);
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            background: #222;
+            border: 1px solid #444;
+            color: white;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--vought-red);
+            border: none;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            background: #b71c1c;
+            transform: scale(1.02);
+        }
+
+        .toggle-link {
+            color: var(--vought-gold);
+            cursor: pointer;
+            display: block;
+            margin-top: 15px;
+            font-size: 0.9rem;
+        }
+
+        /* --- DASHBOARD (SITE CONTEÚDO) --- */
+        #main-site {
+            display: none;
+            /* Mantém tudo escondido até o login */
+            padding: 20px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background: rgba(0, 0, 0, 0.9);
+            border-bottom: 2px solid var(--vought-gold);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 40px 5%;
+        }
+
+        .leak-card {
+            background: #1a1a1a;
+            border: 1px solid #333;
+            transition: 0.3s;
+            overflow: hidden;
+        }
+
+        .leak-card:hover {
+            border-color: var(--vought-red);
+        }
+
+        .leak-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .leak-content {
+            padding: 15px;
+        }
+
+        .leak-content h3 {
+            color: var(--vought-gold);
+            margin-bottom: 10px;
+        }
+
+        .tag {
+            background: var(--vought-red);
+            font-size: 0.7rem;
+            padding: 2px 8px;
+            border-radius: 3px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Estilo para destacar os cards de memes */
+        .meme-card {
+            border: 2px solid #000000 !important;
+            transition: transform 0.3s ease;
+        }
+
+        .meme-card:hover {
+            transform: rotate(-2deg) scale(1.05);
+        }
+
+        .meme-card .tag {
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        /* Aumenta o "quadrado" (container) onde a foto do meme fica */
+        .meme-card {
+            min-height: 700px !important;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* Área específica da imagem - o "quadrado" da foto */
+        .meme-card img {
+            width: 100%;
+            height: 550px !important;
+            object-fit: contain !important;
+            background-color: #0b0b0b;
+            border-bottom: 2px solid #000000;
+        }
+
+        /* Espaçamento do texto abaixo da foto */
+        .meme-card .leak-content {
+            padding: 30px !important;
+            flex-grow: 1;
+        }
+
+        /* Local onde você muda a cor do botão de baixar */
+        .btn-download {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin-top: 20px;
+            color: #000000 !important;
+            background-color: #ff0000;
+            color: #ffffff;
+            text-align: center;
+            text-decoration: none;
+            font-weight: bold;
+            font-family: sans-serif;
+            text-transform: uppercase;
+            border-radius: 5px;
+            border: none;
+            transition: 0.3s;
+        }
+
+        .btn-download:hover {
+            background-color: #ffffff;
+            color: white;
+            transform: scale(1.02);
+        }
+
+        .meme-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 0 20px #ff0000, 0 0 40px #ff0000;
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        /* Estilo para desbugar o título dos memes */
+        .memes-section-title {
+            width: 100%;
+            text-align: center;
+            padding: 50px 0 20px;
+            clear: both;
+        }
+
+        .memes-section-title h2 {
+            color: #ff0000;
+            font-size: 3.5rem;
+            margin: 0;
+            text-shadow: 2px 2px 0px #000;
+        }
+
+        .memes-section-title p {
+            color: #888;
+            font-size: 1.1rem;
+            margin-top: 5px;
+        }
+
+        /* Garante que o grid de memes não quebre */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            padding: 20px;
+            align-items: start;
+        }
+
+        /* --- ESTILO: LISTA DE ALVOS --- */
+        #hit-list {
+            background-image: url('https://www.transparenttextures.com/patterns/dark-matter.png');
+        }
+
+        .target-card {
+            transition: all 0.3s ease;
+            filter: sepia(0.3);
+        }
+
+        .target-card:hover {
+            filter: sepia(0);
+            transform: scale(1.02);
+            border-color: #ff0000 !important;
+            box-shadow: 0 0 15px rgba(255, 0, 0, 0.5);
+        }
+
+        /* Barra de progresso de ameaça animada */
+        .threat-bar-fill {
+            animation: pulse-red 2s infinite;
+        }
+
+        @keyframes pulse-red {
+            0% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.7;
+            }
+
+            100% {
+                opacity: 1;
+            }
+        }
+
+
+
+
+        /* --- ANIMAÇÕES DIABÓLICAS (HACK VOUGHT) --- */
+
+        /* 1. Efeito de Glitch nos títulos */
+        .glitch-text {
+            animation: text-flicker 3s linear infinite;
+        }
+
+        @keyframes text-flicker {
+
+            0%,
+            19.999%,
+            22%,
+            62.999%,
+            64%,
+            64.999%,
+            70%,
+            100% {
+                opacity: 1;
+                /* Distorce a sombra em vermelho e ciano criando o efeito 3D quebrado */
+                text-shadow: 3px 3px 0px #000, -3px 0px 0px rgba(255, 0, 0, 0.8), 3px 0px 0px rgba(0, 255, 255, 0.8);
+            }
+
+            20%,
+            21.999%,
+            63%,
+            63.999%,
+            65%,
+            69.999% {
+                opacity: 0.4;
+                text-shadow: 3px 3px 0px #000;
+                transform: rotate(-3deg) translate(-2px, 2px);
+            }
+
+            50% {
+                transform: rotate(-3deg) skew(10deg);
+            }
+        }
+
+        /* 2. Linha de Scanner de Câmera de Segurança */
+        .auth-card {
+            overflow: hidden;
+            /* Garante que o laser não vaze pra fora da caixa */
+        }
+
+        .auth-card::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: rgba(255, 0, 0, 0.6);
+            box-shadow: 0 0 15px rgba(255, 0, 0, 1), 0 0 30px rgba(255, 0, 0, 0.8);
+            animation: scanline 3.5s linear infinite;
+            pointer-events: none;
+            /* Impede que o laser bloqueie o clique do mouse */
+            z-index: 50;
+        }
+
+        @keyframes scanline {
+            0% {
+                top: -10%;
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 1;
+            }
+
+            90% {
+                opacity: 1;
+            }
+
+            100% {
+                top: 110%;
+                opacity: 0;
+            }
+        }
+
+
+        /* --- LOGIN & REGISTER (TEMA THE BOYS) --- */
+        #auth-container {
+            display: none;
+            height: 100vh;
+            /* A MÁGICA ESTÁ AQUI: Fundo animado com GIF e uma sombra escura por cima para dar leitura ao texto */
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(10, 0, 0, 0.95)),
+                url('https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExdnh6NHNraWplYnU1ejhkczU2YnNsejdqNGppa3pobnZlb2JlNGF3dCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/SCeO67L8aJtZkGtSWz/giphy.gif');
+            background-size: cover;
+            background-position: center;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+    </style>
+</head>
+
+
 
 <body>
 
     <div id="video-intro">
         <video id="intro-vid" autoplay muted>
             <source
-                src="https://rr2---sn-bg0s7n7e.googlevideo.com/videoplayback?expire=1776455505&ei=8Triad2THvC7kucPo6CtqQc&ip=45.38.70.230&id=o-AFfyeeppthCSIS9aUL25-lj74HYvXyarYGjm4NPzmEWY&itag=18&source=youtube&requiressl=yes&xpc=EgVo2aDSNQ%3D%3D&rms=au%2Cau&bui=AUUZDGJi0yILpqTFLedobv3I1JKZxguSso50TVmJrd0LlF9MEnaVg5z4CFWaaZvTbr-SZWHv5OpzeYYt&spc=jlWavZpSWcHXqwuIemtuYFUhey18qtgak1d80mLtntcO4EteIifeOpB58InDMp6jpys&vprv=1&svpuc=1&mime=video%2Fmp4&rqh=1&gir=yes&clen=13469724&ratebypass=yes&dur=241.510&lmt=1749695262259049&fexp=51565116,51565681&c=ANDROID&txp=4538534&sparams=expire%2Cei%2Cip%2Cid%2Citag%2Csource%2Crequiressl%2Cxpc%2Cbui%2Cspc%2Cvprv%2Csvpuc%2Cmime%2Crqh%2Cgir%2Cclen%2Cratebypass%2Cdur%2Clmt&sig=AHEqNM4wRQIhAKY-GzCxeEBVrHfDZdRQzok-rP6apENrSCkgg54FV5ZOAiAmQzGMsErpjZTEelSplbEXKbAuO2z-r4Jf48txip5-xQ%3D%3D&redirect_counter=1&rm=sn-tt1ls76&rrc=104&req_id=2bf9f0c03eada3ee&cms_redirect=yes&cps=175&ipbypass=yes&met=1776433911,&mh=vj&mip=201.91.14.234&mm=31&mn=sn-bg0s7n7e&ms=au&mt=1776433539&mv=m&mvi=2&pl=20&lsparams=cps,ipbypass,met,mh,mip,mm,mn,ms,mv,mvi,pl,rms&lsig=APaTxxMwRQIgWd7QjHhE1PxOKclAU1aZ9swmJMy4yfps3MS32Qavv1wCIQD_5W3lWKhD8Du-qE9rmYunGrJSzN6mxc3vg6BIlKKCrw%3D%3D"
+                src="https://rr4---sn-bg0e6nes.googlevideo.com/videoplayback?expire=1777047500&ei=bEPrafP2F8KCp-oP9PP-kA0&ip=31.59.15.192&id=o-AKuC5O8ia4y9jVK2sJ_6FO1qCWDT2JR33uBYfsYRfAgN&itag=18&source=youtube&requiressl=yes&xpc=EgVo2aDSNQ%3D%3D&rms=au%2Cau&bui=AUUZDGIFcr19CxcFbphA5DWFTc7GKKSECMufloZQ5V84K5jB2NMeAFNdqgFl8FkMxxHr99DCPw-k3VmT&spc=jlWavZxZXjG6tAsNSn2P9jaXr7TDIcSwQ-y-sm04WVz4wGrSoHHRJDkyg1KSLC23Y3A&vprv=1&svpuc=1&mime=video%2Fmp4&rqh=1&gir=yes&clen=13469724&ratebypass=yes&dur=241.510&lmt=1749695262259049&fexp=51565116,51565681&c=ANDROID&txp=4538534&sparams=expire%2Cei%2Cip%2Cid%2Citag%2Csource%2Crequiressl%2Cxpc%2Cbui%2Cspc%2Cvprv%2Csvpuc%2Cmime%2Crqh%2Cgir%2Cclen%2Cratebypass%2Cdur%2Clmt&sig=AHEqNM4wRQIgWyd0Rll14HnXk5XRYCMKxuAB6N1ufVJIboy-mNaCdAECIQC6Foyl0ZGi_DJKGVIbVuXtCMRLC1vHS0LUMzllfhd4Qg%3D%3D&redirect_counter=1&rm=sn-aiges77s&rrc=104&req_id=c70ca8f290b7a3ee&cms_redirect=yes&cps=89&ipbypass=yes&met=1777025920,&mh=vj&mip=201.91.14.234&mm=31&mn=sn-bg0e6nes&ms=au&mt=1777025584&mv=m&mvi=4&pl=20&lsparams=cps,ipbypass,met,mh,mip,mm,mn,ms,mv,mvi,pl,rms&lsig=APaTxxMwRQIhAJjwCVvH6zHB0tGilGdhlaPByETe1oGAXEkEUrx9eHjdAiAiZG7Eb1AKNcj6qvHbTdZ4H_5kWTkzZk2FULOXRuNoUQ%3D%3D"
                 type="video/mp4">
         </video>
         <button onclick="skipIntro()"
@@ -21,40 +428,75 @@
             INTRO [DIABOLICAL]</button>
     </div>
 
+
+
+
     <div id="auth-container">
         <div class="auth-card" id="login-form">
+            <div class="vought-badge">ACESSO RESTRITO: VOUGHT TOWER</div>
             <h1>ENTRAR</h1>
-            <input type="text" placeholder="Identifique-se Super/Boy">
-            <input type="password" placeholder="Senha do Composto V">
-            <button class="btn" onclick="login()">ACESSAR ARQUIVOS</button>
-            <span class="toggle-link" onclick="toggleAuth()">Não tem conta? Crie aqui (Sujeito a testes
-                laboratoriais)</span>
+            <input type="text" id="log-email" placeholder="Identifique-se Super/Boy">
+            <input type="password" id="log-pass" placeholder="Senha do Composto V">
+            <button class="btn" onclick="realizarLogin()">ACESSAR ARQUIVOS</button>
+            <span class="toggle-link" onclick="toggleAuth()">NÃO TEM CONTA? CRIE AQUI (SUJEITO A TESTES
+                LABORATORIAIS)</span>
         </div>
 
+
+
         <div class="auth-card hidden" id="register-form">
-            <h1>NOVO RECRUTA</h1>
-            <input type="text" placeholder="Nome Real">
-            <input type="email" placeholder="E-mail Seguro">
-            <input type="password" placeholder="Nova Senha">
-            <button class="btn" onclick="login()">CADASTRAR-SE</button>
-            <span class="toggle-link" onclick="toggleAuth()">Já é um Super? Faça login</span>
+            <div class="vought-badge">ARQUIVO DE NOVOS COBAIAS</div>
+            <h1>RECRUTA</h1>
+            <input type="text" id="reg-name" placeholder="Nome Real">
+            <input type="email" id="reg-email" placeholder="E-mail Seguro">
+            <input type="password" id="reg-pass" placeholder="Nova Senha">
+            <button class="btn" onclick="cadastrarUsuario()">INJETAR COMPOSTO V</button>
+            <span class="toggle-link" onclick="toggleAuth()">JÁ É UM SUPER? FAÇA LOGIN AQUI</span>
         </div>
     </div>
+    </div>
+
+
 
     <div id="main-site">
         <nav>
-            <h2 style="font-family:'Permanent Marker'">JORNAL THE BOYS</h2>
-            <div>
-                <span>Bem-vindo, Recruta.</span>
-                <button onclick="location.reload()"
-                    style="background:none; border:1px solid white; color:white; margin-left:15px; padding:5px 10px; cursor:pointer;">SAIR</button>
+            <h2>JORNAL THE BOYS</h2>
+
+            <div class="profile-container">
+                <button class="profile-btn" onclick="toggleProfile()">
+                    <img src="https://i.pinimg.com/736x/87/42/fa/8742fa88e7b30dbf2cfec320573e04ee.jpg" alt="Avatar"
+                        class="profile-avatar">
+                    <span id="welcome-text">RECRUTA_073</span>
+                    <span class="seta">▼</span>
+                </button>
+
+
+
+                <div id="profile-menu" class="profile-menu">
+                    <div class="profile-header">
+                        <span class="vought-badge">DOSSIÊ CONFIDENCIAL</span>
+                        <h4>STATUS: <span class="color-green">ATIVO</span></h4>
+                    </div>
+                    <ul class="profile-links">
+                        <li><a href="#" onclick="abrirAbaPerfil('sessao-dossie')">[ ] MEU DOSSIÊ</a></li>
+                        <li><a href="#" onclick="abrirAbaPerfil('sessao-ameaca')">[ ] NÍVEL DE AMEAÇA</a></li>
+                        <li><a href="#" onclick="abrirAbaPerfil('sessao-v24')">[ ] INJETAR V-24</a></li>
+                        <hr style="border-color: #333; margin: 10px 0;">
+                        <li><a href="#" onclick="voltarParaFeed()">[<] VOLTAR AO SISTEMA</a></li>
+                        <li><a href="#" class="color-red" onclick="sair(event)">[X] ABORTAR MISSÃO</a></li>
+                    </ul>
+                </div>
             </div>
         </nav>
+
+
 
         <header style="text-align:center; padding:50px 5%;">
             <h1 style="font-size: 3rem;">VAZAMENTOS DA 5ª TEMPORADA (2026)</h1>
             <p style="color: var(--vought-gold)">Tudo o que a Vought não quer que você saiba.</p>
         </header>
+
+
 
         <div class="grid">
             <div class="leak-card">
@@ -62,10 +504,11 @@
                 <div class="leak-content">
                     <span class="tag">TEORIA</span>
                     <h3>O Retorno de Soldier Boy</h3>
-                    <p>Rumores indicam que Capitão Pátria perderá seus poderes.
-                        E lutará com Bruto mano a mano.</p>
+                    <p>Rumores indicam que Capitão Pátria perderá seus poderes. E lutará com Bruto mano a mano.</p>
                 </div>
             </div>
+
+
 
             <div class="leak-card">
                 <img src="./img/os_garotos.jpg" alt="Theboys">
@@ -90,6 +533,7 @@
             </div>
 
 
+
             <div class="leak-card">
                 <img src="./img/soldier_boy_virus.avif" alt="Virus">
                 <div class="leak-content">
@@ -99,73 +543,348 @@
                         fundamental para a trama.</p>
                 </div>
             </div>
+        </div>
+
+
+
+        <section id="hit-list" style="padding: 60px 5%; background: #121212; border-bottom: 5px solid #333;">
+            <h1 style="color: #ff0000; text-align: center; margin-bottom: 40px;">
+                ALVOS PRIORITÁRIOS [LISTA DO BRUTO]
+            </h1>
+
+
+
+
+            <div class="grid"
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; align-items: stretch;">
+
+                <div class="leak-card target-card"
+                    style="border: 2px solid #444; background: #1a1a1a; display: flex; flex-direction: column; height: 100%; position: relative; overflow: hidden;">
+
+                    <div
+                        style="position: absolute; top: 10px; left: 10px; background: #d32f2f; color: white; padding: 5px 15px; font-weight: bold; transform: rotate(-5deg); z-index: 10; font-family: 'Permanent Marker', cursive; font-size: 1.2rem; letter-spacing: 2px; box-shadow: 3px 3px 0px black; border: 2px solid #b71c1c;">
+                        ELIMINAR
+                    </div>
+
+                    <img src="./img-alvos/Homeleander.jpeg" alt="Capitão Pátria"
+                        style="width: 100%; height: 350px; object-fit: cover; object-position: center; filter: grayscale(100%) contrast(150%); border-bottom: 2px solid #444;">
+
+                    <div class="leak-content"
+                        style="padding: 20px; flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
+                        <div>
+                            <h3 style="color: #fff; text-transform: uppercase;">Capitão Pátria</h3>
+                            <p style="color: #bbb; margin-top: 10px;">
+                                <strong>STATUS:</strong> Ativo (Vought Tower)<br>
+                                <strong>FRAQUEZA:</strong> Bebê Chorão, Ryan, leite materno.<br>
+                                <strong>NOTA:</strong> Não enfrentar sozinho. Requer o vírus ou Soldier Boy.
+                            </p>
+                        </div>
+
+
+
+
+                        <div style="margin-top: 15px;">
+                            <label style="color: #ff0000;">NÍVEL DE AMEAÇA:</label>
+                            <div
+                                style="background: #000; height: 12px; width: 100%; border: 1px solid #333; margin-top: 5px;">
+                                <div
+                                    style="background: linear-gradient(90deg, #ff0000, #990000); width: 100%; height: 100%;">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+
+                <div class="leak-card target-card"
+                    style="border: 2px solid #444; background: #1a1a1a; display: flex; flex-direction: column; height: 100%; overflow: hidden;">
+                    <img src="./img-alvos/Profundo.jpeg" alt="The Deep"
+                        style="width: 100%; height: 350px; object-fit: cover; object-position: center; filter: grayscale(100%); border-bottom: 2px solid #444;">
+
+                    <div class="leak-content"
+                        style="padding: 20px; flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
+                        <div>
+                            <h3 style="color: #fff; text-transform: uppercase;">The Deep (Profundo)</h3>
+                            <p style="color: #bbb; margin-top: 10px;">
+                                <strong>STATUS:</strong> No Sete (Membro Inútil)<br>
+                                <strong>FRAQUEZA:</strong> Brânquias expostas, fetiche polvos, baixa autoestima.<br>
+                                <strong>NOTA:</strong> Alvo fácil. Pode ser usado como informante se você oferecer
+                                certas coisas 🐙.
+                            </p>
+                        </div>
+
+                        <div style="margin-top: 15px;">
+                            <label style="font-size: 0.8rem; color: #ffcc00; font-weight: bold;">NÍVEL DE
+                                AMEAÇA:</label>
+                            <div
+                                style="background: #000; height: 12px; width: 100%; border: 1px solid #333; margin-top: 5px;">
+                                <div style="background: #ffcc00; width: 30%; height: 100%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+
+                <div class="leak-card target-card"
+                    style="border: 2px solid #444; background: #1a1a1a; display: flex; flex-direction: column; height: 100%; overflow: hidden; position: relative;">
+
+                    <div
+                        style="position: absolute; top: 10px; left: 10px; background: #ff4500; color: white; padding: 5px 15px; font-weight: bold; transform: rotate(-5deg); z-index: 10; font-family: 'Permanent Marker', cursive; font-size: 1.2rem; letter-spacing: 2px; box-shadow: 3px 3px 0px black; border: 2px solid #cc3700;">
+                        ARMA / ALVO
+                    </div>
+
+                    <img src="./img-alvos/soldier.webp" alt="Soldier Boy"
+                        style="display: block; margin: 0 auto; width: 100%; height: 350px; object-fit: cover; object-position: center; filter: grayscale(100%); border-bottom: 2px solid #444;">
+
+                    <div class="leak-content"
+                        style="padding: 20px; flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
+                        <div>
+                            <h3 style="color: #fff; text-transform: uppercase;">Soldier Boy</h3>
+                            <p style="color: #bbb; font-size: 0.9rem; margin-top: 10px;">
+                                <strong>STATUS:</strong> Novamente foi descongelado pelo Capitão Pátria<br>
+                                <strong>FRAQUEZA:</strong> O grande babaca, PTSD (Música russa), Ego inflado.<br>
+                                <strong>NOTA:</strong> Imune ao Vírus Godolkin. Sua radiação frita o Composto V. Evitar
+                                combate corpo a corpo a todo custo.
+                            </p>
+                        </div>
+
+                        <div style="margin-top: 15px;">
+                            <label style="color: #ff4500; font-weight: bold;">NÍVEL DE AMEAÇA:</label>
+                            <div
+                                style="background: #000; height: 12px; width: 100%; border: 1px solid #333; margin-top: 5px;">
+                                <div
+                                    style="background: linear-gradient(90deg, #ff4500, #ff0000); width: 100%; height: 100%; box-shadow: 0 0 10px rgba(255, 69, 0, 0.5);">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
 
 
 
 
 
-</div> 
-<div class="memes-section-title">
-    <h2>MEMES DIABÓLICOS</h2>
-    <p>Arquivos roubados do computador do Deep</p>
-</div>
+        <section id="memes-underground">
+            <div class="memes-section-title">
+                <h2>MEMES DIABÓLICOS</h2>
+                <p>Arquivos roubados do computador do Profundo 🦈</p>
+            </div>
 
 
 
+            <div class="grid">
+                <div class="leak-card meme-card">
+                    <img src="./img-memes/Season 5 Bubbles GIF.gif" alt="Meme Animado">
+                    <div class="leak-content">
+                        <span class="tag" style="background: #00ff00; color: black;">MEME</span>
+                        <h3>Quando você tenta parecer normal…</h3>
+                        <p>Homelander segurando o desastre nuclear nível intestino.</p>
+                        <a href="./img-memes/Season 5 Bubbles GIF.gif" download="meme_homelander_animado.gif"
+                            class="btn-download">
+                            BAIXAR MEME [VOUGHT CLOUD]
+                        </a>
+                    </div>
+                </div>
 
-<div class="leak-card meme-card">
-    <img src="./img-memes/bolha.webp" alt="Meme">
-    <div class="leak-content">
-        <span class="tag" style="background: #00ff00; color: black;">MEME</span>
-        <h3>Quando você tenta parecer normal… mas o peido virou evento histórico</h3>
-        <p>Homelander claramente segurando tudo o que pode — dignidade, raiva e talvez um desastre nuclear nível intestino.</p>
-        
-        <a href="./img-memes/bolha.webp" download="meme_the_boys" class="btn-download">
-            BAIXAR MEME [VOUGHT CLOUD]
-        </a>
+
+
+                <div class="leak-card meme-card">
+                    <img src="./img-memes/The Boys Homelander GIF.gif" alt="Meme Animado">
+                    <div class="leak-content">
+                        <span class="tag" style="background: #00ff00; color: black;">MEME</span>
+                        <h3>Crítica de cinema absoluta</h3>
+                        <p>Se o Homelander disse que é cinema, é cinema.</p>
+                        <a href="./img-memes/cinema.gif" download="meme_cinema_animado.gif" class="btn-download">
+                            BAIXAR MEME [VOUGHT CLOUD]
+                        </a>
+                    </div>
+                </div>
+
+
+
+                <div class="leak-card meme-card">
+                    <img src="./img-memes/Excited Season 2 GIF by The Boys.gif" alt="Meme Animado">
+                    <div class="leak-content">
+                        <span class="tag" style="background: #00ff00; color: black;">MEME</span>
+                        <h3>Hughie surtando de alegria</h3>
+                        <p>A felicidade de quem sobreviveu a mais um dia sem virar patê.</p>
+                        <a href="./img-memes/louco.gif" download="meme_hughie_animado.gif" class="btn-download">
+                            BAIXAR MEME [VOUGHT CLOUD]
+                        </a>
+                    </div>
+                </div>
+
+
+
+                <div class="leak-card meme-card">
+                    <img src="./img-memes/The Boys Smile GIF by Amazon Prime Video.gif" alt="Meme Animado">
+                    <div class="leak-content">
+                        <span class="tag" style="background: #00ff00; color: black;">MEME</span>
+                        <h3>Quando você sabe que fez besteira… mas vai fingir que tá tudo certo</h3>
+                        <p>com aquele sorriso de “deu tudo certo sim, confia” — e todo mundo ao redor já percebeu que
+                            deu MUITO errado</p>
+                        <a href="./img-memes/The Boys Smile GIF by Amazon Prime Video.gif"
+                            download="meme_hughie_animado.gif" class="btn-download">
+                            BAIXAR MEME [VOUGHT CLOUD]
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
     </div>
-</div>
-
-
-
-
-<div class="leak-card meme-card">
-    <img src="./img-memes/cinema.png" alt="Meme">
-    <div class="leak-content">
-        <span class="tag" style="background: #00ff00; color: black;">MEME</span>
-        <h3>Crítica de cinema feita por quem é o próprio filme</h3>
-        <p>Homelander assistindo qualquer coisa e já mandando: “obra-prima”. Se ele gostou, você também gostou — sem discussão</p>
-        
-        <a href="./img-memes/cinema.png" download="meme_the_boys" class="btn-download">
-            BAIXAR MEME [VOUGHT CLOUD]
-        </a>
-    </div>
-</div>
 
 
 
 
 
 
-    <div class="leak-card meme-card">
-    <img src="./img-memes/louco.webp" alt="Meme">
-    <div class="leak-content">
-        <span class="tag" style="background: #00ff00; color: black;">MEME</span>
-        <h3>Quando o professor esquece da prova</h3>
-        <p>Hughie surtando de felicidade como se tivesse zerado a vida — e no fundo da sala alguém ainda pergunta: “não vai ter mesmo?”</p>
-        
-        <a href="./img-memes/louco.webp" download="meme_the_boys" class="btn-download">
-            BAIXAR MEME [VOUGHT CLOUD]
-        </a>
-    </div>
-</div>
 
+    <div id="hack-screen" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100vh;">
 
+        <p id="hack-text-1" class="hack-line color-green" style="display:none;">
+            > INVADINDO FIREWALL DA VOUGHT... (Dica: A senha do Profundo era "polvo123")
+        </p>
 
+        <p id="hack-text-2" class="hack-line color-green" style="display:none;">
+            > BAIXANDO HISTÓRICO DO NAVEGADOR DO CAPITÃO PÁTRIA...
+        </p>
 
+        <p id="hack-text-3" class="hack-line color-red" style="display:none;">
+            > ERRO CRÍTICO: QUANTIDADE DE LEITE MATERNO EXCEDE O LIMITE DO SERVIDOR!
+        </p>
+
+        <p id="hack-text-4" class="hack-line color-white" style="display:none;">
+            > IGNORANDO TRAUMAS PSICOLÓGICOS... CAMUFLANDO IP (Valeu, Francês)...
+        </p>
+
+        <p id="hack-text-5" class="hack-line color-green" style="display:none;">
+            > ACESSO LIBERADO. BEM-VINDO, BRUTO. (Hughie, não clica em nada, seu m*rda!)
+        </p>
 
     </div>
+
+
+
+
+
+    <style>
+        .vought-shop {
+            background: #f4f4f4;
+            color: #333;
+            padding: 60px 5%;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .shop-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .product-card {
+            background: white;
+            border: 1px solid #ddd;
+            padding: 20px;
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .product-card:hover {
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .product-price {
+            color: #d32f2f;
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        .buy-btn {
+            background: #002d5a;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            border-radius: 4px;
+            transition: 0.3s;
+        }
+
+        .buy-btn:hover {
+            background: #d32f2f;
+        }
+    </style>
+
+    <section class="vought-shop" id="vought-shop">
+        <div style="text-align: center;">
+            <img src="img/The_Boys_TV_series_logo.png" style="height: 50px;" alt="Vought Logo">
+            <h2 style="color: #002d5a; margin-top: 10px;">VOUGHT SHOP OFICIAL</h2>
+            <p>Produtos Premium para cidadãos patriotas.</p>
+        </div>
+
+
+
+        <div class="shop-grid">
+            <div class="product-card">
+                <img src="./img-vendas/funkopop.webp" alt="Energético"
+                    style="width: 100%; height: 200px; object-fit: contain;">
+                <h3 style="margin-top: 15px;">Boneco Funko Pop Television The Boys Translucido 981</h3>
+                <p class="product-price">R$ 133,48</p>
+                <a href="https://wa.me/5511999999999?text=Olá! Vim pelo site Underground Leaks. Quero comprar o Energético do A-Train!"
+                    target="_blank" class="buy-btn">COMPRAR NO WHATSAPP</a>
+            </div>
+
+
+
+            <div class="product-card">
+                <img src="./img/homelander-toy.jpg" alt="Boneco"
+                    style="width: 100%; height: 200px; object-fit: contain;">
+                <h3 style="margin-top: 15px;">Action Figure Capitão Pátria</h3>
+                <p style="color: #777;">Edição limitada com olhos de laser LED.</p>
+                <p class="product-price">R$ 299,00</p>
+                <a href="https://wa.me/5511999999999?text=Olá! Quero a Action Figure do Capitão Pátria. Está disponível?"
+                    target="_blank" class="buy-btn">COMPRAR NO WHATSAPP</a>
+            </div>
+
+
+
+            <div class="product-card">
+                <img src="./img/v-shirt.jpg" alt="Camiseta" style="width: 100%; height: 200px; object-fit: contain;">
+                <h3 style="margin-top: 15px;">Camiseta Vought Internacional</h3>
+                <p style="color: #777;">Algodão 100% - Estampa clássica.</p>
+                <p class="product-price">R$ 79,90</p>
+                <a href="https://wa.me/5511999999999?text=Olá! Quero comprar a Camiseta Oficial da Vought."
+                    target="_blank" class="buy-btn">COMPRAR NO WHATSAPP</a>
+            </div>
+        </div>
+    </section>
+
+
+
+    <div id="starlight-sms"
+        style="display: none; position: fixed; top: 20px; left: -350px; background: rgba(10, 10, 10, 0.95); border-left: 4px solid #ffd700; color: white; padding: 15px; width: 300px; z-index: 10000; font-family: sans-serif; border-radius: 4px; transition: left 0.5s ease; box-shadow: 0 4px 15px rgba(0,0,0,0.8);">
+        <p style="margin: 0; font-size: 0.8rem; color: #ffd700; font-weight: bold;">📩 Remetente Criptografado: Annie 🌟
+        </p>
+        <p style="margin: 8px 0 0 0; font-size: 0.95rem;">O Capitão Pátria percebeu a falha no servidor. Ele tá subindo.
+            Sai daí AGORA!</p>
     </div>
+
+
+
+
 
     <script>
         const video = document.getElementById('intro-vid');
@@ -183,9 +902,14 @@
             transitionToAuth();
         }
 
+        // Verifica se o usuário já logou antes
         function transitionToAuth() {
             introDiv.style.display = 'none';
-            authDiv.style.display = 'flex';
+            if (localStorage.getItem('voughtSession') === 'true') {
+                mostrarSite();
+            } else {
+                authDiv.style.display = 'flex';
+            }
         }
 
         function toggleAuth() {
@@ -193,11 +917,306 @@
             document.getElementById('register-form').classList.toggle('hidden');
         }
 
-        function login() {
-            // Simulação de login funcional
+        // SISTEMA DE CADASTRO COM REDIRECIONAMENTO PARA O E-MAIL
+        function cadastrarUsuario() {
+            const nome = document.getElementById('reg-name').value;
+            const email = document.getElementById('reg-email').value;
+            const senha = document.getElementById('reg-pass').value;
+
+            if (!nome || !email || !senha) {
+                alert("ERRO: Preencha todos os campos, seu inútil!");
+                return;
+            }
+
+            // Salva os dados no navegador
+            const usuario = { nome: nome, email: email, senha: senha };
+            localStorage.setItem('voughtUser', JSON.stringify(usuario));
+
+            // Simula o envio de e-mail com um alerta
+            alert(`ATENÇÃO VAZAMENTO: Um link confidencial de verificação foi enviado para [ ${email} ]. Redirecionando para o seu e-mail...`);
+
+            // Abre o e-mail em uma nova aba
+            if (email.includes("@gmail.com")) {
+                window.open('https://mail.google.com/', '_blank');
+            } else if (email.includes("@outlook") || email.includes("@hotmail")) {
+                window.open('https://outlook.live.com/', '_blank');
+            } else {
+                window.open('https://mail.google.com/', '_blank');
+            }
+
+            // Troca pro formulário de login
+            toggleAuth();
+        }
+
+        // SISTEMA DE LOGIN
+        function realizarLogin() {
+            const email = document.getElementById('log-email').value;
+            const senha = document.getElementById('log-pass').value;
+
+            // Busca o usuário salvo
+            const usuarioSalvo = JSON.parse(localStorage.getItem('voughtUser'));
+
+            if (usuarioSalvo && usuarioSalvo.email === email && usuarioSalvo.senha === senha) {
+                // Login com Sucesso
+                localStorage.setItem('voughtSession', 'true');
+                document.getElementById('welcome-text').innerText = `Bem-vindo, ${usuarioSalvo.nome}.`;
+                mostrarSite();
+            } else {
+                // Erro de Login
+                alert("ACESSO NEGADO! As credenciais estão incorretas. A Vought foi notificada de sua tentativa de invasão.");
+            }
+        }
+
+        function mostrarSite() {
             authDiv.style.display = 'none';
             siteDiv.style.display = 'block';
             document.body.style.overflowY = 'auto';
+        }
+
+        // SAIR DA CONTA
+        function sair() {
+            localStorage.removeItem('voughtSession');
+            location.reload();
+        }
+
+
+
+
+        // SISTEMA DE LOGIN (COM SOM DE ERRO E SUCESSO)
+        function realizarLogin() {
+            const email = document.getElementById('log-email').value;
+            const senha = document.getElementById('log-pass').value;
+            const usuarioSalvo = JSON.parse(localStorage.getItem('voughtUser'));
+
+            if (usuarioSalvo && usuarioSalvo.email === email && usuarioSalvo.senha === senha) {
+                // Som de arma engatilhando ao acertar a senha
+                let somSucesso = new Audio('https://www.myinstants.com/media/sounds/shotgun-reload.mp3');
+                somSucesso.play();
+
+                localStorage.setItem('voughtSession', 'true');
+                document.getElementById('welcome-text').innerText = `Bem-vindo, ${usuarioSalvo.nome}.`;
+                mostrarSite();
+            } else {
+                // Som de erro do Windows bem alto ao errar
+                let somErro = new Audio('https://www.myinstants.com/media/sounds/erro.mp3');
+                somErro.play();
+
+                alert("ACESSO NEGADO! As credenciais estão incorretas. A Vought foi notificada de sua tentativa de invasão.");
+            }
+        }
+
+        function mostrarSite() {
+            authDiv.style.display = 'none'; // Esconde o login
+            const hackScreen = document.getElementById('hack-screen');
+            hackScreen.style.display = 'block'; // Mostra a tela hacker
+
+            // Sequência de mensagens (tempo em milissegundos)
+            setTimeout(() => document.getElementById('hack-text-1').style.display = 'block', 500);
+            setTimeout(() => document.getElementById('hack-text-2').style.display = 'block', 1200);
+            setTimeout(() => document.getElementById('hack-text-3').style.display = 'block', 2000);
+            setTimeout(() => document.getElementById('hack-text-4').style.display = 'block', 2800);
+            setTimeout(() => document.getElementById('hack-text-5').style.display = 'block', 3500);
+
+            // Depois de 4.5 segundos, esconde o hack e mostra o site principal
+            setTimeout(() => {
+                hackScreen.style.display = 'none';
+                siteDiv.style.display = 'block';
+                document.body.style.overflowY = 'auto';
+            }, 4500);
+        }
+
+        // Aciona o pop-up da Vought 5 segundos depois que o site abrir
+        setTimeout(() => {
+            document.getElementById('vought-popup').style.display = 'block';
+        }, 5000);
+        function mostrarSite() {
+            authDiv.style.display = 'none'; // Esconde a tela de login
+            const hackScreen = document.getElementById('hack-screen');
+            hackScreen.style.display = 'block'; // Mostra a tela hacker
+
+            // Sequência de mensagens com tempo estendido (em milissegundos)
+            setTimeout(() => document.getElementById('hack-text-1').style.display = 'block', 500);   // Aparece quase na hora
+            setTimeout(() => document.getElementById('hack-text-2').style.display = 'block', 3000);  // 3 segundos
+            setTimeout(() => document.getElementById('hack-text-3').style.display = 'block', 5500);  // 5.5 segundos
+            setTimeout(() => document.getElementById('hack-text-4').style.display = 'block', 8000);  // 8 segundos
+            setTimeout(() => document.getElementById('hack-text-5').style.display = 'block', 10000); // 10 segundos
+
+            // Depois de 12.5 segundos, esconde o hack e mostra o site principal
+            setTimeout(() => {
+                hackScreen.style.display = 'none';
+                siteDiv.style.display = 'block';
+                document.body.style.overflowY = 'auto';
+
+                // O pop-up do A-Train aparece 5 segundos DEPOIS de entrar no site principal
+                setTimeout(() => {
+                    const popup = document.getElementById('vought-popup');
+                    if (popup) popup.style.display = 'block';
+                }, 5000);
+
+            }, 12500); // 12.5 segundos no total de tela preta
+        }
+
+
+
+        // EASTER EGG NO CONSOLE (F12)
+        console.log("%c⚠️ ALERTA DE SEGURANÇA DA VOUGHT ⚠️", "color: red; background: black; padding: 10px;");
+        console.log("%c[FRENCHIE_SECURE_COMMS]: Mon ami, se você abriu o console para ler os códigos, saia daqui agora. O rastreamento de IP da Vought já foi ativado. Fuja!", "color: #39ff14; background: black; padding: 10px;");
+
+        // O SMS da Luz-Estrela aparece 15 segundos DEPOIS de entrar no site principal
+        setTimeout(() => {
+            const sms = document.getElementById('starlight-sms');
+            if (sms) {
+                sms.style.display = 'block'; // Prepara a mensagem
+                setTimeout(() => sms.style.left = '20px', 100); // Desliza para dentro da tela
+
+                // O SMS recua e SOME de vez depois de 5 segundos
+                setTimeout(() => {
+                    sms.style.left = '-350px'; // Desliza para fora da tela
+
+                    // Espera meio segundo (tempo da animação) e apaga o elemento do site
+                    setTimeout(() => {
+                        sms.style.display = 'none';
+                    }, 500);
+
+                }, 5000); // <-- 5000 significa que ela vai ficar 5 segundos na tela. Pode mudar se quiser!
+            }
+        }, 15000);
+
+        function toggleUserMenu() {
+            const menu = document.getElementById('user-menu');
+            menu.classList.toggle('hidden');
+
+            // Fecha o menu se clicar fora dele
+            document.addEventListener('click', function closeMenu(e) {
+                const trigger = document.querySelector('.profile-trigger');
+                if (!trigger.contains(e.target) && !menu.contains(e.target)) {
+                    menu.classList.add('hidden');
+                    document.removeEventListener('click', closeMenu);
+                }
+            });
+        }
+
+
+
+        // Lógica para abrir e fechar o menu de perfil
+        function toggleProfile() {
+            const menu = document.getElementById('profile-menu');
+            menu.classList.toggle('show');
+        }
+
+        // Fecha o menu se o usuário clicar fora dele
+        window.onclick = function (event) {
+            if (!event.target.closest('.profile-container')) {
+                const menu = document.getElementById('profile-menu');
+                if (menu.classList.contains('show')) {
+                    menu.classList.remove('show');
+                }
+            }
+        }
+
+        // 1. MEU DOSSIÊ
+        function abrirDossie(event) {
+            event.preventDefault(); 
+            toggleProfile(); // Fecha o menu
+            
+            // Um alerta temático
+            alert("ARQUIVO CONFIDENCIAL - VOUGHT INT'L\n\nCodinome: RECRUTA_073\nStatus: Procurado pelos The Boys\nPoder: Desconhecido (Cobaia)\n\nDiretriz: Mantenha-se vivo.");
+        }
+
+        // 2. NÍVEL DE AMEAÇA
+        function verificarAmeaca(event) {
+            event.preventDefault();
+            toggleProfile();
+            
+            // Adiciona a classe que faz a tela piscar vermelho
+            document.body.classList.add('ameaca-detectada');
+            
+            // Remove a classe depois de 3 segundos para poder usar de novo
+            setTimeout(() => {
+                document.body.classList.remove('ameaca-detectada');
+            }, 3000);
+
+            alert("AVISO DE SISTEMA:\nCapitão Pátria está se aproximando da sua localização. Esconda-se imediatamente!");
+        }
+
+      // --- NAVEGAÇÃO ENTRE ABAS ---
+        function abrirAbaPerfil(sessaoId) {
+            event.preventDefault();
+            toggleProfile(); // Fecha o menu dropdown
+
+            // Esconde o Feed e mostra o Perfil
+            document.getElementById('tela-feed').style.display = 'none';
+            document.getElementById('tela-perfil').style.display = 'block';
+
+            // Rola a tela suavemente para a seção escolhida (Dossiê, Ameaça ou V24)
+            const elementoDestino = document.getElementById(sessaoId);
+            if(elementoDestino) {
+                // Dá um tempinho minúsculo pro display block renderizar antes de rolar
+                setTimeout(() => {
+                    elementoDestino.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    // Adiciona um efeitinho de piscar na div que você clicou para destacar
+                    elementoDestino.style.transition = '0.5s';
+                    elementoDestino.style.backgroundColor = 'rgba(255, 0, 0, 0.1)';
+                    setTimeout(() => elementoDestino.style.backgroundColor = 'transparent', 1000);
+                }, 50);
+            }
+        }
+
+        function voltarParaFeed() {
+            event.preventDefault();
+            toggleProfile();
+            document.getElementById('tela-perfil').style.display = 'none';
+            document.getElementById('tela-feed').style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // --- SISTEMA DE INJEÇÃO DO V-24 ---
+        let v24Ativo = false;
+
+        function ativarV24() {
+            const btn = document.getElementById('btn-injetar');
+            const body = document.body;
+
+            if (!v24Ativo) {
+                v24Ativo = true;
+                
+                // Muda a cor da tela para verde e fixa o cursor
+                body.classList.add('v24-ativado');
+                
+                // Atualiza o botão para estado de "Sangramento/Cancelamento"
+                btn.innerHTML = "🩸 ESTADO CRÍTICO (CANCELAR EFEITO)";
+                btn.style.background = "#d32f2f";
+                btn.style.color = "#fff";
+                btn.style.boxShadow = "0 0 15px rgba(211, 47, 47, 0.6)";
+
+                // Alerta temático
+                alert("COMPOSTO V-24 INJETADO NA CORRENTE SANGUÍNEA.\nSeus receptores de dor foram desligados. Poderes ativados.");
+            } else {
+                v24Ativo = false;
+                
+                body.classList.remove('v24-ativado');
+                
+                btn.innerHTML = "💉 INJETAR AGORA";
+                btn.style.background = "#39ff14";
+                btn.style.color = "#000";
+                btn.style.boxShadow = "0 0 15px rgba(57, 255, 20, 0.6)";
+
+                alert("SISTEMA ESTABILIZADO.\nEfeitos do V-24 dissipados. Sangramento nos ouvidos detectado.");
+            }
+        }
+
+        // Função de Sair atualizada
+        function sair(event) {
+            if(event) event.preventDefault();
+            document.getElementById('main-site').style.display = 'none';
+            document.getElementById('auth-container').style.display = 'flex';
+            
+            // Reseta a visualização para o feed na próxima vez que entrar
+            document.getElementById('tela-perfil').style.display = 'none';
+            document.getElementById('tela-feed').style.display = 'block';
+            
+            // Desativa V-24 se estiver ativo
+            if(v24Ativo) ativarV24();
         }
     </script>
 </body>
